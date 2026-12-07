@@ -51,6 +51,7 @@ import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
@@ -73,6 +74,7 @@ public class JournalEntryRunningBalanceUpdateServiceImpl implements JournalEntry
     private final PlatformSecurityContext platformSecurityContext;
 
     @Override
+    @Transactional
     public void updateRunningBalance() {
         final QAccGlJournalEntry je = new QAccGlJournalEntry("je");
         final Date entityDate = this.queryFactory.select(je.entryDate.min()).from(je).where(je.isRunningBalanceCalculated.isFalse())
@@ -81,6 +83,7 @@ public class JournalEntryRunningBalanceUpdateServiceImpl implements JournalEntry
     }
 
     @Override
+    @Transactional
     public CommandProcessingResult updateOfficeRunningBalance(JsonCommand command) {
         this.dataValidator.validateForUpdateRunningBalance(command);
         final Long officeId = this.fromApiJsonHelper.extractLongNamed(JournalEntryJsonInputParams.OFFICE_ID.getValue(),

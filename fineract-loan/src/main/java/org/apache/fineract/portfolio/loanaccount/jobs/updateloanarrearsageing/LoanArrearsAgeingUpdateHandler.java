@@ -38,6 +38,7 @@ import org.apache.fineract.query.QMLoan;
 import org.apache.fineract.query.QMLoanRepaymentScheduleHistory;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
 
 @Slf4j
 @Component
@@ -60,6 +61,7 @@ public class LoanArrearsAgeingUpdateHandler {
         }
     }
 
+    @Transactional
     public void updateLoanArrearsAgeingDetailsForAllLoans() {
         truncateLoanArrearsAgingDetails();
         String insertSQLStatement = buildQueryForInsertAgeingDetails(true);
@@ -75,6 +77,7 @@ public class LoanArrearsAgeingUpdateHandler {
         }
     }
 
+    @Transactional
     public void updateLoanArrearsAgeingDetails(List<Long> loanIdsForUpdate) {
 
         deleteLoanArrearsAgingDetails(loanIdsForUpdate);

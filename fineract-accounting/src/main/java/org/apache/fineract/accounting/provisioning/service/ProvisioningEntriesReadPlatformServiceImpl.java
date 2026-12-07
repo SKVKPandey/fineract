@@ -82,6 +82,7 @@ public class ProvisioningEntriesReadPlatformServiceImpl implements ProvisioningE
     protected final SQLQueryFactory queryFactory;
 
     @Override
+    @Transactional(readOnly = true)
     public Collection<LoanProductProvisioningEntryData> retrieveLoanProductsProvisioningData(final LocalDate date) {
         final QMLoanRepaymentSchedule unpaidSchedule = new QMLoanRepaymentSchedule("unpaidSchedule");
         return loanProductProvisioningQuery(date)
@@ -195,6 +196,7 @@ public class ProvisioningEntriesReadPlatformServiceImpl implements ProvisioningE
     }
 
     @Override
+    @Transactional(readOnly = true)
     public ProvisioningEntryData retrieveProvisioningEntryDataByCriteriaId(final Long criteriaId) {
         final QMLoanproductProvisioningEntry entry = new QMLoanproductProvisioningEntry("entry");
         final QMOffice office = new QMOffice("office");
@@ -223,6 +225,7 @@ public class ProvisioningEntriesReadPlatformServiceImpl implements ProvisioningE
     }
 
     @Override
+    @Transactional(readOnly = true)
     public ProvisioningEntryData retrieveExistingProvisioningIdDateWithJournals() {
         final QMProvisioningHistory postedHistory = new QMProvisioningHistory("postedHistory");
         return DataAccessUtils.singleResult(this.queryFactory.select(new ProvisioningEntryIdDateProjection(mProvisioningHistory))

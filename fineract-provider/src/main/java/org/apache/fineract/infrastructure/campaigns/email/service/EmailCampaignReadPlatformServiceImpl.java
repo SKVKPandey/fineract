@@ -53,6 +53,7 @@ import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class EmailCampaignReadPlatformServiceImpl implements EmailCampaignReadPlatformService {
@@ -222,6 +223,7 @@ public class EmailCampaignReadPlatformServiceImpl implements EmailCampaignReadPl
     }
 
     @Override
+    @Transactional(readOnly = true)
     public Collection<EmailCampaignData> retrieveAllCampaign() {
         return retrieveCampaigns(CAMPAIGN.isVisible.isTrue());
     }
@@ -274,6 +276,7 @@ public class EmailCampaignReadPlatformServiceImpl implements EmailCampaignReadPl
     }
 
     @Override
+    @Transactional(readOnly = true)
     public Collection<EmailCampaignData> retrieveAllScheduleActiveCampaign() {
         return retrieveCampaigns(CAMPAIGN.statusEnum.eq(EmailCampaignStatus.ACTIVE.getValue()),
                 CAMPAIGN.campaignType.eq(EmailCampaignType.SCHEDULE.getValue()), CAMPAIGN.isVisible.isTrue());
